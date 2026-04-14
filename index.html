@@ -1,0 +1,207 @@
+﻿import React, { useState } from 'react';
+import { 
+  LayoutGrid, 
+  Settings, 
+  LogOut, 
+  User, 
+  Pencil, 
+  Trash2,
+  Activity,
+  Shield,
+  Search
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('hlavna');
+  
+  const [students, setStudents] = useState([
+    { id: 1, name: 'Jakub N.', role: 'Študent', pass: 'password123', last: 'Pred 2h' },
+    { id: 2, name: 'Sofia M.', role: 'Študent', pass: 'sofia5', last: 'Včera' },
+    { id: 3, name: 'Peter S.', role: 'Študent', pass: 'peto', last: 'Pred 10m' },
+    { id: 4, name: 'Admin Michal', role: 'Admin', pass: '*********', last: 'Aktívny' },
+  ]);
+
+  const removeStudent = (id) => {
+    setStudents(students.filter(s => s.id !== id));
+  };
+
+  return (
+    <div className="min-h-screen w-full bg-[#020617] text-slate-300 flex flex-col overflow-hidden">
+      
+      {/* Horná lišta */}
+      <header className="w-full h-16 bg-[#0f172a] border-b border-slate-800 flex items-center justify-between px-6 shrink-0">
+        <div className="flex items-center gap-4">
+          <div className="w-8 h-8 bg-indigo-600 rounded flex items-center justify-center">
+            <Shield className="text-white" size={18} />
+          </div>
+          <h1 className="text-white font-bold tracking-tight">5.A SERVER <span className="text-indigo-500 text-xs ml-2">v2.0</span></h1>
+        </div>
+        
+        <div className="flex items-center gap-4">
+          <div className="relative hidden md:block mr-4">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" size={14} />
+            <input 
+              type="text" 
+              placeholder="Hľadať..." 
+              className="bg-slate-900 border border-slate-800 rounded-md py-1 pl-9 pr-4 text-xs focus:outline-none focus:border-indigo-500"
+            />
+          </div>
+          <div className="flex items-center gap-3 border-l border-slate-800 pl-4">
+            <div className="text-right">
+              <p className="text-white text-xs font-semibold">Admin Michal</p>
+              <p className="text-[10px] text-indigo-400">Online</p>
+            </div>
+            <div className="w-8 h-8 bg-slate-800 rounded-full flex items-center justify-center">
+              <User size={16} />
+            </div>
+            <button className="text-slate-500 hover:text-white transition-colors">
+              <LogOut size={18} />
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div className="flex flex-1 overflow-hidden">
+        
+        {/* Bočný panel (Sidebar) */}
+        <aside className="w-64 bg-[#0f172a] border-r border-slate-800 hidden lg:flex flex-col py-6 shrink-0">
+          <p className="px-6 text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-4">Navigácia</p>
+          <nav className="flex flex-col gap-1 px-3">
+            <button 
+              onClick={() => setActiveTab('hlavna')}
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${activeTab === 'hlavna' ? 'bg-indigo-600/10 text-indigo-400' : 'hover:bg-slate-800 text-slate-400'}`}
+            >
+              <LayoutGrid size={18} /> Hlavný Panel
+            </button>
+            <button 
+              onClick={() => setActiveTab('master')}
+              className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${activeTab === 'master' ? 'bg-indigo-600/10 text-indigo-400' : 'hover:bg-slate-800 text-slate-400'}`}
+            >
+              <Settings size={18} /> Master Panel
+            </button>
+          </nav>
+
+          <div className="mt-auto px-6">
+            <div className="bg-slate-900/50 rounded-xl p-4 border border-slate-800">
+              <p className="text-[10px] text-slate-500 uppercase font-bold mb-2">Využitie Servera</p>
+              <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                <div className="h-full bg-indigo-500 w-[65%]"></div>
+              </div>
+              <p className="text-[10px] text-slate-400 mt-2">65% kapacity</p>
+            </div>
+          </div>
+        </aside>
+
+        {/* Hlavný obsah */}
+        <main className="flex-1 overflow-y-auto bg-[#020617] p-6">
+          
+          <div className="max-w-7xl mx-auto">
+            {activeTab === 'hlavna' ? (
+              <div className="space-y-6">
+                {/* Uvítacia karta */}
+                <div className="bg-gradient-to-r from-indigo-900/40 to-slate-900 rounded-2xl p-8 border border-indigo-500/20 shadow-xl relative overflow-hidden">
+                  <div className="relative z-10">
+                    <h2 className="text-3xl font-bold text-white mb-2 tracking-tight">VITAJTE NA SERVERI 5.A</h2>
+                    <p className="text-indigo-200/60 max-w-lg">Správa študentských účtov, monitorovanie aktivity a zabezpečenie v reálnom čase.</p>
+                    <div className="flex gap-3 mt-6">
+                      <button className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-5 py-2.5 rounded-lg transition-all">
+                        Rýchly Report
+                      </button>
+                      <button className="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-5 py-2.5 rounded-lg border border-slate-700 transition-all">
+                        Zobraziť Logy
+                      </button>
+                    </div>
+                  </div>
+                  <Activity className="absolute right-8 top-1/2 -translate-y-1/2 text-indigo-500/10" size={120} />
+                </div>
+
+                {/* Štatistiky */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {[
+                    { label: 'Užívatelia', val: students.length, color: 'text-indigo-400' },
+                    { label: 'Status', val: 'ONLINE', color: 'text-green-500' },
+                    { label: 'Doba Behu', val: '12d 4h', color: 'text-amber-400' }
+                  ].map((stat, i) => (
+                    <div key={i} className="bg-[#0f172a] p-6 rounded-2xl border border-slate-800">
+                      <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{stat.label}</p>
+                      <p className={`text-2xl font-bold mt-1 ${stat.color}`}>{stat.val}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              /* Master Panel Tabuľka */
+              <div className="space-y-4">
+                <div className="flex justify-between items-center">
+                  <h2 className="text-xl font-bold text-white">Správa Užívateľov</h2>
+                  <button className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-lg">
+                    Pridať Užívateľa
+                  </button>
+                </div>
+
+                <div className="bg-[#0f172a] rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
+                  <table className="w-full text-left">
+                    <thead className="bg-slate-900/50 border-b border-slate-800">
+                      <tr className="text-[10px] font-bold uppercase tracking-widest text-slate-500">
+                        <th className="px-6 py-4">Meno Študenta</th>
+                        <th className="px-6 py-4">Rola</th>
+                        <th className="px-6 py-4">Heslo</th>
+                        <th className="px-6 py-4">Aktivita</th>
+                        <th className="px-6 py-4 text-right">Akcie</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/50">
+                      {students.map((s) => (
+                        <tr key={s.id} className="hover:bg-slate-800/30 transition-colors">
+                          <td className="px-6 py-4">
+                            <div className="flex items-center gap-3">
+                              <div className="w-8 h-8 rounded-lg bg-indigo-900/50 flex items-center justify-center text-indigo-400 text-xs font-bold border border-indigo-500/20">
+                                {s.name.charAt(0)}
+                              </div>
+                              <span className="font-semibold text-slate-200 text-sm">{s.name}</span>
+                            </div>
+                          </td>
+                          <td className="px-6 py-4">
+                            <span className={`text-[10px] font-bold px-2.5 py-1 rounded-md border ${s.role === 'Admin' ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20'}`}>
+                              {s.role}
+                            </span>
+                          </td>
+                          <td className="px-6 py-4 font-mono text-xs text-slate-500">{s.pass}</td>
+                          <td className="px-6 py-4 text-xs text-slate-400">{s.last}</td>
+                          <td className="px-6 py-4">
+                            <div className="flex justify-end gap-2">
+                              <button className="p-2 text-slate-500 hover:text-white transition-colors">
+                                <Pencil size={14} />
+                              </button>
+                              <button 
+                                onClick={() => removeStudent(s.id)}
+                                className="p-2 text-slate-500 hover:text-red-500 transition-colors"
+                              >
+                                <Trash2 size={14} />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+          </div>
+        </main>
+      </div>
+
+      {/* Spodná stavová lišta */}
+      <footer className="w-full h-10 bg-[#0f172a] border-t border-slate-800 px-6 flex items-center justify-between shrink-0">
+        <div className="flex gap-4 text-[10px] font-bold text-slate-500">
+          <p>STATUS: <span className="text-green-500">OPTIMÁLNY</span></p>
+          <p>HROZBY: <span className="text-slate-400">ŽIADNE</span></p>
+        </div>
+        <p className="text-[10px] font-bold text-slate-600 uppercase tracking-tighter">© 2024 5.A Management Console</p>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
